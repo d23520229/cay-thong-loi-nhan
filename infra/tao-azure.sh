@@ -110,7 +110,7 @@ PGPASS="Aa1$(openssl rand -hex 16)"
 az postgres flexible-server create -g "$RG" -n "$PG" -l "$LOCATION" \
   --tier Burstable --sku-name Standard_B1ms --version 16 --storage-size 32 --backup-retention 7 \
   --admin-user ctlnadmin --admin-password "$PGPASS" --public-access 0.0.0.0 --yes -o none
-az postgres flexible-server db create -g "$RG" -s "$PG" -d caythong -o none
+az postgres flexible-server db create -g "$RG" -s "$PG" -n caythong -o none
 DATABASE_URL="postgres://ctlnadmin:$PGPASS@$PG.postgres.database.azure.com:5432/caythong"
 
 buoc "6. Storage $ST + container riêng tư photos"
