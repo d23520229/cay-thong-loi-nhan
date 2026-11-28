@@ -92,6 +92,15 @@ if ! azv postgres flexible-server list-skus -l "$LOCATION" \
 fi
 echo "Tên $PG, $ST còn trống; $LOCATION có PostgreSQL B1ms."
 
+# Subscription mới chưa đăng ký các dịch vụ (MissingSubscriptionRegistration). Đăng ký không tạo tài nguyên, chạy lại vô hại.
+echo "Đăng ký dịch vụ Azure cho subscription (lần đầu mất vài phút)…"
+for ns in Microsoft.Web Microsoft.DBforPostgreSQL Microsoft.Storage Microsoft.ManagedIdentity Microsoft.Consumption; do
+  if [ "$(azv provider show -n "$ns" --query registrationState)" != "Registered" ]; then
+    echo "  $ns"
+    az provider register -n "$ns" --wait -o none
+  fi
+done
+
 buoc "4. Resource group $RG"
 az group create -n "$RG" -l "$LOCATION" -o none
 
