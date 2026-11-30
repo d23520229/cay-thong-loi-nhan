@@ -162,6 +162,12 @@ az identity federated-credential create -g "$RG" --identity-name "$IDENTITY" -n 
   --issuer https://token.actions.githubusercontent.com \
   --subject "repo:$REPO:environment:production" \
   --audiences api://AzureADTokenExchange -o none
+# GitHub gửi subject kèm mã số chủ repo / repo (repo:owner@id/repo@id:...) — xem dòng "subject claim"
+# trong log bước azure/login. Thêm cả dạng này (mã số của d23520229/cay-thong-loi-nhan, lấy 30/11).
+az identity federated-credential create -g "$RG" --identity-name "$IDENTITY" -n github-production-id \
+  --issuer https://token.actions.githubusercontent.com \
+  --subject "repo:d23520229@181983702/cay-thong-loi-nhan@1459318844:environment:production" \
+  --audiences api://AzureADTokenExchange -o none
 # Quyền đặt trên resource group (chỉ chứa tài nguyên của dự án): azure/login cần thấy subscription,
 # quyền chỉ trên Web App có thể không đủ để đăng nhập.
 RG_ID=$(azv group show -n "$RG" --query id)

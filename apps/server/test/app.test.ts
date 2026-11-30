@@ -41,6 +41,12 @@ describe('app', () => {
     }
     expect(dir('style-src')).toContain("'unsafe-inline'");
   });
+  it('header cho Google Identity: COOP cho phép popup, Referrer-Policy gửi origin (no-referrer làm nút Google im lặng)', async () => {
+    t = await makeTestApp();
+    const h = (await t.app.inject('/api/config')).headers;
+    expect(h['cross-origin-opener-policy']).toBe('same-origin-allow-popups');
+    expect(h['referrer-policy']).toBe('strict-origin-when-cross-origin');
+  });
   it('CSP img-src có blob:', async () => {
     t = await makeTestApp();
     const csp = String((await t.app.inject('/api/config')).headers['content-security-policy']);
