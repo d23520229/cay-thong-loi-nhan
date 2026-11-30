@@ -274,6 +274,9 @@ Không tự thay đổi; muốn đổi thì đề xuất với chủ dự án.
 - **`@fontsource/<phông>/vietnamese-400.css` + `latin-400.css` không có `unicode-range`:** file nạp sau đè hẳn file trước, chữ có dấu rơi về phông hệ thống. Nạp file theo độ đậm (`400.css`, `700.css`).
 - **Azure for Students chỉ cho 5 vùng** (eastasia, japaneast, indonesiacentral, centralindia, indiasouthcentral) — kiểm `az policy assignment list` trước khi chọn vùng.
 - **`az` gọi từ Git Bash:** đặt `MSYS_NO_PATHCONV=1` (không thì `/subscriptions/...` bị đổi thành đường dẫn Windows), bỏ ký tự CR (`\r`) ở đầu ra `-o tsv`, truyền JSON cho `az rest` qua file `@...`.
+- **Google Identity sau helmet:** mặc định helmet `Cross-Origin-Opener-Policy: same-origin` + `Referrer-Policy: no-referrer` làm nút Google im lặng trên bản thật (dev qua Vite không có header nên không thấy). Dùng `same-origin-allow-popups` + `strict-origin-when-cross-origin` (test trong `app.test.ts`).
+- **GitHub OIDC gửi subject kèm mã số** (`repo:owner@<id>/repo@<id>:environment:...`): federated credential trên Azure phải khớp đúng dạng này — đọc dòng "subject claim" trong log `azure/login`.
+- **`pnpm deploy` trên Linux tạo `.bin` bằng symlink** (Windows thì không) — thử đóng gói trong container `node:22` trước khi tin CI.
 
 ## Tài nguyên
 
