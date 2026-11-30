@@ -76,6 +76,10 @@ export async function buildApp(deps: AppDeps, opts: { logStream?: { write(msg: s
         upgradeInsecureRequests: deps.env.production ? [] : null,
       },
     },
+    // Google Identity: cửa sổ đăng nhập cần liên lạc ngược với trang (COOP same-origin cắt mất),
+    // và cần Referer để đối chiếu origin (no-referrer làm nút im lặng). Chỉ gửi origin ra ngoài, không gửi đường dẫn.
+    crossOriginOpenerPolicy: { policy: 'same-origin-allow-popups' },
+    referrerPolicy: { policy: 'strict-origin-when-cross-origin' },
   });
 
   app.addHook('onRequest', async (req, reply) => {
