@@ -32,6 +32,15 @@ for f in dist/index.js dist/db/migrations/0000_init.sql web/index.html \
 done
 [ "$missing" -eq 0 ] || exit 1
 
+# Trên Linux pnpm tạo .bin bằng symlink; server không cần lệnh trong .bin nên bỏ hẳn.
+find out -type d -name .bin -prune -exec rm -rf {} +
+# Symlink còn lại (nếu có): thay bằng bản chép thật.
+find out -type l | while read -r link; do
+  target=$(readlink -f "$link")
+  rm "$link"
+  cp -r "$target" "$link"
+done
+
 if [ -n "$(find out -type l | head -1)" ]; then
   echo "Gói còn symlink: $(find out -type l | head -1)" >&2
   exit 1
